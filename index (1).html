@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACC 156 EduTrack Portal | PHINMA Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .badge-O { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .badge-VS { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .badge-S { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-FS { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .badge-NI { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .badge-NT { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .tab-active {
+      background: #0f4c3a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 76, 58, 0.25);
+    }
+    .subtab-active {
+      background: #e6f4ef;
+      color: #0f4c3a;
+      border-color: #0f4c3a;
+      font-weight: 700;
+    }
+    @media print {
+      header, nav, .no-print, #student-bar, #toast, #reset-modal, .toc-sidebar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .note-card-body {
+        display: block !important;
+      }
+      .print-break {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-emerald-950 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 font-black flex items-center justify-center text-sm tracking-tight shadow">
+          156
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight tracking-tight">ACC 156 EduTrack Portal</h1>
+          <p class="text-xs text-emerald-200">PHINMA Education &bull; Managing Information &amp; Technology</p>
+        </div>
+      </div>
+
+      <!-- Top Navigation -->
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Main navigation">
+        <button data-view="notes" onclick="switchView('notes')" class="nav-btn tab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">All Content Notes</button>
+        <button data-view="p2" onclick="switchView('p2')" class="nav-btn bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">Period 2</button>
+        <button data-view="p3" onclick="switchView('p3')" class="nav-btn bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">Period 3</button>
+        <button data-view="scores" onclick="switchView('scores')" class="nav-btn bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">Scores &amp; Legends</button>
+      </nav>
+    </div>
+
+    <!-- Compact Legends Bar -->
+    <div class="bg-emerald-900/90 border-t border-emerald-800 px-4 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-emerald-200 font-semibold">Legends:</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold">O: 90&ndash;100%</span>
+          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-semibold">VS: 80&ndash;89%</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">S: 75&ndash;79%</span>
+          <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 font-semibold">FS: 70&ndash;74%</span>
+          <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-900 font-semibold">NI: &lt;70%</span>
+        </div>
+        <span class="text-emerald-300 flex items-center gap-1">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          Live Google Sheet Sync Enabled
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Identity Bar -->
+  <div id="student-bar" class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-semibold text-slate-600">Student Profile:</span>
+        <input id="input-student-name" type="text" placeholder="Full Name (Last, First)" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs sm:text-sm w-48 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <input id="input-student-section" type="text" placeholder="Section (e.g., BSA2-01)" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs sm:text-sm w-36 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <button onclick="saveStudentProfile()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">Save Profile</button>
+      </div>
+      <div id="profile-status" class="text-xs text-slate-500">Enter your name &amp; section so scores sync to your teacher's sheet.</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- VIEW: ALL CONTENT NOTES -->
+    <section id="view-notes" class="view-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 no-print">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">All Content Notes</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Browse, search, filter, and print all module study notes in one place.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="notes-search" oninput="filterNotes()" type="text" placeholder="Search notes, terms, acronyms..." class="border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm w-60 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <button onclick="toggleAllNotes(true)" class="border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Expand All</button>
+          <button onclick="toggleAllNotes(false)" class="border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Collapse All</button>
+          <button onclick="window.print()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Print Study Notes</button>
+        </div>
+      </div>
+
+      <!-- Period Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-5 no-print">
+        <button data-nfilter="all" onclick="setNotesPeriod('all')" class="nfilter-btn tab-active px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">All Periods</button>
+        <button data-nfilter="p2" onclick="setNotesPeriod('p2')" class="nfilter-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">Period 2</button>
+        <button data-nfilter="p3" onclick="setNotesPeriod('p3')" class="nfilter-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">Period 3</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Sticky Table of Contents -->
+        <aside class="toc-sidebar lg:col-span-1 no-print">
+          <div class="sticky top-28 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Quick Jump</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#note-m14" class="text-emerald-800 hover:underline font-medium">Module #14: Data Mart</a></li>
+              <li><a href="#note-m19" class="text-emerald-800 hover:underline font-medium">Module #19: Information Resources</a></li>
+              <li><a href="#note-m24" class="text-emerald-800 hover:underline font-medium">Module #24: Enterprise System (ERP)</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Note Cards -->
+        <div class="lg:col-span-3 space-y-5" id="notes-container">
+          <!-- Module 14 Note Card -->
+          <article id="note-m14" data-period="p2" class="note-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break">
+            <button onclick="toggleCard(this)" class="w-full text-left px-5 py-4 flex items-center justify-between bg-emerald-50/70 hover:bg-emerald-50 transition cursor-pointer">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Period 2 &bull; Module #14</span>
+                <h3 class="text-lg font-bold text-slate-900">Data Mart</h3>
+              </div>
+              <span class="toggle-ind text-emerald-800 font-bold text-lg no-print">&minus;</span>
+            </button>
+            <div class="note-card-body p-5 space-y-4 text-sm leading-relaxed text-slate-700">
+              <p><strong>What is a Data Mart?</strong> A Data Mart is focused on a single functional area of an organization and contains a subset of data stored in a Data Warehouse. It is a condensed version designed for a specific department (e.g., Marketing, Sales, HR, or Finance), draws from fewer sources, is smaller in size, and is more flexible and agile.</p>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">Why Do We Need a Data Mart?</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Enhances user response time due to reduced data volume.</li>
+                  <li>Provides easy access to frequently requested data.</li>
+                  <li>Simpler and lower-cost to implement compared to a corporate Data Warehouse.</li>
+                  <li>Agile and open to change (defined by a single Subject Matter Expert vs. interdisciplinary SMEs).</li>
+                  <li>Data is partitioned for granular access control privileges.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">Three Main Types of Data Mart</h4>
+                <div class="grid sm:grid-cols-3 gap-3 mt-2">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-emerald-900">1. Dependent</p>
+                    <p class="text-xs mt-1">Sourced from a single central Data Warehouse; offers centralization. Limiting access solely to the data mart can create a "data junkyard."</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-emerald-900">2. Independent</p>
+                    <p class="text-xs mt-1">Created without a central Data Warehouse. Ideal for smaller groups; data is input and analyzed autonomously.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-emerald-900">3. Hybrid</p>
+                    <p class="text-xs mt-1">Combines inputs from both a Data Warehouse and operational systems. Best for ad-hoc integration and fast turnaround.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">5 Steps in Implementing a Data Mart</h4>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs border-collapse border border-slate-200 mt-1">
+                    <thead class="bg-slate-100">
+                      <tr>
+                        <th class="border border-slate-200 px-3 py-2 text-left">Phase</th>
+                        <th class="border border-slate-200 px-3 py-2 text-left">Key Tasks</th>
+                        <th class="border border-slate-200 px-3 py-2 text-left">Products &amp; Technologies</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="border border-slate-200 px-3 py-2 font-semibold">Designing</td><td class="border border-slate-200 px-3 py-2">Gather requirements, select subset, logical/physical design, partition data (Date, Unit, Geography).</td><td class="border border-slate-200 px-3 py-2">Pen &amp; paper, UML or ER diagram tools</td></tr>
+                      <tr><td class="border border-slate-200 px-3 py-2 font-semibold">Constructing</td><td class="border border-slate-200 px-3 py-2">Implement physical database schema objects (tables, indexes, views).</td><td class="border border-slate-200 px-3 py-2">RDBMS (storage, SQL, recovery, multiuser, security)</td></tr>
+                      <tr><td class="border border-slate-200 px-3 py-2 font-semibold">Populating</td><td class="border border-slate-200 px-3 py-2">Source-to-target mapping, extraction, cleansing/transform, loading, metadata.</td><td class="border border-slate-200 px-3 py-2">ETL (Extract, Transform, Load) Tool</td></tr>
+                      <tr><td class="border border-slate-200 px-3 py-2 font-semibold">Accessing</td><td class="border border-slate-200 px-3 py-2">Querying, reports, charts, meta layer translating technical names to business terms, APIs.</td><td class="border border-slate-200 px-3 py-2">Command line or GUI (GUI preferred)</td></tr>
+                      <tr><td class="border border-slate-200 px-3 py-2 font-semibold">Managing</td><td class="border border-slate-200 px-3 py-2">Ongoing user access, optimization, adding fresh data, recovery planning.</td><td class="border border-slate-200 px-3 py-2">GUI or command line</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                <strong>Did You Know?</strong> A data warehouse, also known as an enterprise data warehouse, is a system used for reporting and data analysis, and is considered a core component of business intelligence.
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 19 Note Card -->
+          <article id="note-m19" data-period="p3" class="note-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break">
+            <button onclick="toggleCard(this)" class="w-full text-left px-5 py-4 flex items-center justify-between bg-emerald-50/70 hover:bg-emerald-50 transition cursor-pointer">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Period 3 &bull; Module #19</span>
+                <h3 class="text-lg font-bold text-slate-900">Information Resources &amp; Strategic Management</h3>
+              </div>
+              <span class="toggle-ind text-emerald-800 font-bold text-lg no-print">&minus;</span>
+            </button>
+            <div class="note-card-body p-5 space-y-4 text-sm leading-relaxed text-slate-700">
+              <p><strong>Strategic Management</strong> is an ongoing process that assesses the business, its industries, and competitors; sets goals and strategies; and regularly reassesses each strategy to determine whether it has succeeded or needs replacement.</p>
+              <h4 class="font-bold text-slate-900">Five Phases of IT for Strategic Management</h4>
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Organizational Objectives:</strong> Measurable concrete goals. Uses goal management IT, policy development systems, and goals conflict detection/resolution systems.</li>
+                <li><strong>Environmental Scanning (Situation Analysis):</strong> Crucial base for strategy. Covers <em>macro-environment</em> (PEST Analysis), <em>micro-environment</em> (single industry: competitors, suppliers, customers), and <em>internal environment</em>. Key tools: <strong>Geographic Information Systems (GIS)</strong>, knowledge management systems, data mining/BI, patent monitoring, and trend prediction tools.</li>
+                <li><strong>Strategy Formulation (SF):</strong> Long-term plan of action. Tools: strategy generation, modeling (current/ideal state), <em>state space analyzing systems</em>, scenario development, mapping &amp; <em>visualization tools</em>, and <em>strategic forecasting technologies</em>.</li>
+                <li><strong>Strategy Implementation (SI):</strong> Translating strategy into functional policies. Tools: strategic plan formulation systems, <em>change management systems</em>, organizational structure development/re-engineering tools, team collaboration, <em>resource allocation technologies</em>, and <em>strategy implementation monitoring tools</em>.</li>
+                <li><strong>Strategy Evaluation &amp; Control (SEC):</strong> Continuous monitoring and adaptation. Tools: <em>business performance measurement systems</em>, <em>strategic control systems</em>, and strategy evaluation/re-engineering systems.</li>
+              </ul>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                <strong>Did You Know?</strong> Many experts&mdash;including analysts at Deloitte&mdash;see the networked economy as the natural outcome when all actors inside a business ecosystem are interconnected through technology.
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 24 Note Card -->
+          <article id="note-m24" data-period="p3" class="note-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break">
+            <button onclick="toggleCard(this)" class="w-full text-left px-5 py-4 flex items-center justify-between bg-emerald-50/70 hover:bg-emerald-50 transition cursor-pointer">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Period 3 &bull; Module #24</span>
+                <h3 class="text-lg font-bold text-slate-900">Enterprise System (ERP)</h3>
+              </div>
+              <span class="toggle-ind text-emerald-800 font-bold text-lg no-print">&minus;</span>
+            </button>
+            <div class="note-card-body p-5 space-y-4 text-sm leading-relaxed text-slate-700">
+              <p>An <strong>Enterprise Resource Planning (ERP)</strong> system is a cross-functional information system that integrates key business processes (sales, production, manufacturing, logistics, HR, accounting) using an integrated software suite and a <strong>common centralized database</strong>.</p>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">Key Benefits of ERP</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Communicates critical firm-wide performance info quickly for better, timely decisions.</li>
+                  <li>Reduces transaction processing, hardware, software, and IT support staff costs.</li>
+                  <li>Improves quality and efficiency of customer service, production, and distribution.</li>
+                  <li>Creates a uniform organizational culture with shared processes and information.</li>
+                </ul>
+              </div>
+              <p class="text-xs bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>Best Practice:</strong> Customizing ERP software can degrade performance and compromise integration. Organizations should generally adapt their workflows to match the ERP software's business processes.</p>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">Major ERP Software &amp; Vendors</h4>
+                <table class="w-full text-xs border-collapse border border-slate-200 mt-1">
+                  <thead class="bg-slate-100">
+                    <tr><th class="border border-slate-200 px-3 py-2 text-left">ERP Software</th><th class="border border-slate-200 px-3 py-2 text-left">Vendor</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">SAP R/3</td><td class="border border-slate-200 px-3 py-1.5">SAP</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">Oracle Manufacturing</td><td class="border border-slate-200 px-3 py-1.5">Oracle</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">PeopleSoft</td><td class="border border-slate-200 px-3 py-1.5">PeopleSoft</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">iRenaissance</td><td class="border border-slate-200 px-3 py-1.5">Ross Systems</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">MFG/Pro</td><td class="border border-slate-200 px-3 py-1.5">QAD</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1.5">Triton</td><td class="border border-slate-200 px-3 py-1.5">Bann</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                <strong>Did You Know?</strong> Decision support systems (DSS) are designed to support the decision-making process of managers to improve their effectiveness and thereby efficiency of the enterprise.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PERIOD 2 -->
+    <section id="view-p2" class="view-section hidden">
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button data-p2tab="m14" onclick="switchSubTab('p2','m14')" class="p2-tab subtab-active border border-slate-300 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Module #14: Data Mart Activity</button>
+        <button data-p2tab="m17" onclick="switchSubTab('p2','m17')" class="p2-tab bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Module #17: Second Periodical Exam</button>
+      </div>
+
+      <!-- M14 Activity -->
+      <div id="p2-m14" class="p2-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Period 2 &bull; Post Activity</span>
+          <h2 class="text-xl font-bold text-slate-900">Module #14: Data Mart Implementation Quiz</h2>
+          <p class="text-sm text-slate-600">Select the correct product, technology, or type for each question (7 points total).</p>
+        </div>
+
+        <!-- Inline SVG Diagram -->
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 overflow-x-auto">
+          <svg viewBox="0 0 600 130" class="w-full max-w-xl mx-auto h-auto" aria-label="Data Mart Architecture">
+            <rect x="210" y="10" width="180" height="42" rx="10" fill="#0f4c3a"/>
+            <text x="300" y="36" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Enterprise Data Warehouse</text>
+            <line x1="250" y1="52" x2="100" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="300" y1="52" x2="300" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="350" y1="52" x2="500" y2="80" stroke="#475569" stroke-width="2"/>
+            <rect x="30" y="80" width="140" height="36" rx="8" fill="#d1fae5" stroke="#0f4c3a"/>
+            <text x="100" y="103" text-anchor="middle" fill="#064e3b" font-size="12" font-weight="bold">Sales Data Mart</text>
+            <rect x="230" y="80" width="140" height="36" rx="8" fill="#dbeafe" stroke="#1e40af"/>
+            <text x="300" y="103" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Finance Data Mart</text>
+            <rect x="430" y="80" width="140" height="36" rx="8" fill="#fef3c7" stroke="#92400e"/>
+            <text x="500" y="103" text-anchor="middle" fill="#78350f" font-size="12" font-weight="bold">HR Data Mart</text>
+          </svg>
+        </div>
+
+        <form id="form-m14" onsubmit="event.preventDefault(); gradeM14();" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">1. Designing Phase tool</span>
+              <select name="q1" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="uml">Pen &amp; paper / UML or ER diagram tools</option>
+                <option value="etl">ETL Tool</option>
+                <option value="rdbms">RDBMS</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">2. Constructing Phase tool</span>
+              <select name="q2" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="gui">Command line or GUI only</option>
+                <option value="rdbms">Relational Database Management System (RDBMS)</option>
+                <option value="etl">ETL Tool</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">3. Populating Phase tool</span>
+              <select name="q3" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="etl">ETL (Extract, Transform, Load) Tool</option>
+                <option value="uml">ER Diagram Tool</option>
+                <option value="rdbms">RDBMS</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">4. Accessing Phase tool (preferred)</span>
+              <select name="q4" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="gui">GUI (Graphical User Interface)</option>
+                <option value="etl">ETL Tool</option>
+                <option value="uml">Pen &amp; paper</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">5. Managing Phase tool</span>
+              <select name="q5" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="guicli">GUI or Command Line</option>
+                <option value="uml">UML Diagram</option>
+                <option value="none">Spreadsheet only</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold text-slate-800">6. Why are data marts preferred over a full DW?</span>
+              <select name="q6" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="cost">Simpler &amp; lower cost to implement</option>
+                <option value="slow">Slower response time</option>
+                <option value="big">Larger data volume</option>
+              </select>
+            </label>
+            <label class="block text-sm sm:col-span-2">
+              <span class="font-semibold text-slate-800">7. Best Data Mart type for ad-hoc integration</span>
+              <select name="q7" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+                <option value="">-- Select --</option>
+                <option value="dependent">Dependent Data Mart</option>
+                <option value="independent">Independent Data Mart</option>
+                <option value="hybrid">Hybrid Data Mart</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow cursor-pointer">Submit &amp; Send Score</button>
+            <span id="result-m14" class="text-sm font-semibold"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- M17 Second Periodical Exam -->
+      <div id="p2-m17" class="p2-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Period 2 &bull; Module #17</span>
+          <h2 class="text-xl font-bold text-slate-900">Second Periodical Examination</h2>
+          <p class="text-sm text-slate-600">Part 1 (Enumeration: 29 pts) + Part 2 (Identification: 10 items &times; 2 pts = 20 pts) + Part 3 (5 Data Mart Steps &times; 3 pts = 15 pts). Total auto-graded: <strong>64 points</strong>.</p>
+        </div>
+
+        <form id="form-m17" onsubmit="event.preventDefault(); gradeM17();" class="space-y-6">
+          <!-- Part 1 -->
+          <div class="space-y-4">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 1: Enumeration (1 pt each &bull; comma-separated)</h3>
+            <label class="block text-sm">
+              <span class="font-semibold">1. List the 5 Elements of BI:</span>
+              <textarea name="p1_bi" rows="2" placeholder="e.g., Reporting, Analysis, Data Mining, ..." class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold">2. List the 7 Keys of BI Tools:</span>
+              <textarea name="p1_tools" rows="2" placeholder="e.g., OLAP, Ad hoc analysis, Reporting, ..." class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold">3. List the 4 Components of Information Management:</span>
+              <textarea name="p1_im" rows="2" placeholder="e.g., People, Policies and Processes, Technology, Data and Information" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold">4. List the 13 Types of Database over the years:</span>
+              <textarea name="p1_db" rows="3" placeholder="e.g., Single user DB, Desktop DB, Multi user DB, ..." class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+            </label>
+          </div>
+
+          <!-- Part 2 -->
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 2: Identify the Component of IM (2 pts each)</h3>
+            <div class="grid sm:grid-cols-2 gap-3" id="m17-part2-fields"></div>
+          </div>
+
+          <!-- Part 3 -->
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 3: 5 Steps of Data Mart Implementation (3 pts each)</h3>
+            <div class="grid sm:grid-cols-5 gap-2">
+              <input name="s1" placeholder="Step 1" class="border border-slate-300 rounded-lg p-2 text-sm" />
+              <input name="s2" placeholder="Step 2" class="border border-slate-300 rounded-lg p-2 text-sm" />
+              <input name="s3" placeholder="Step 3" class="border border-slate-300 rounded-lg p-2 text-sm" />
+              <input name="s4" placeholder="Step 4" class="border border-slate-300 rounded-lg p-2 text-sm" />
+              <input name="s5" placeholder="Step 5" class="border border-slate-300 rounded-lg p-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow cursor-pointer">Submit &amp; Send Exam Score</button>
+            <span id="result-m17" class="text-sm font-semibold"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: PERIOD 3 -->
+    <section id="view-p3" class="view-section hidden">
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button data-p3tab="m19" onclick="switchSubTab('p3','m19')" class="p3-tab subtab-active border border-slate-300 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Module #19: Strategy Activity</button>
+        <button data-p3tab="m22" onclick="switchSubTab('p3','m22')" class="p3-tab bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Module #22: Quiz 1</button>
+        <button data-p3tab="m24" onclick="switchSubTab('p3','m24')" class="p3-tab bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Module #24: ERP Activity</button>
+      </div>
+
+      <!-- M19 Strategy Activity -->
+      <div id="p3-m19" class="p3-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Period 3 &bull; Post Activity</span>
+          <h2 class="text-xl font-bold text-slate-900">Module #19: Strategic Management IT Classification</h2>
+          <p class="text-sm text-slate-600">Classify each system as <strong>SF</strong> (Strategy Formulation), <strong>SI</strong> (Strategy Implementation), or <strong>SEC</strong> (Strategy Evaluation &amp; Control). Total: <strong>10 points</strong>.</p>
+        </div>
+        <form id="form-m19" onsubmit="event.preventDefault(); gradeM19();" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3" id="m19-fields"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow cursor-pointer">Submit &amp; Send Score</button>
+            <span id="result-m19" class="text-sm font-semibold"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- M22 Quiz 1 -->
+      <div id="p3-m22" class="p3-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Period 3 &bull; Module #22</span>
+          <h2 class="text-xl font-bold text-slate-900">Quiz 1 (3-Part Assessment)</h2>
+          <p class="text-sm text-slate-600">Part 1: True/False (10 pts) + Part 2: Identification (10 pts) + Part 3: Enumeration (16 pts). Total: <strong>36 points</strong>.</p>
+        </div>
+        <form id="form-m22" onsubmit="event.preventDefault(); gradeM22();" class="space-y-6">
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 1: True or False (10 pts)</h3>
+            <div id="m22-tf-fields" class="space-y-2"></div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 2: Identification (10 pts)</h3>
+            <div id="m22-id-fields" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 border-b pb-1">Part 3: Enumeration (16 pts &bull; comma-separated)</h3>
+            <label class="block text-sm">
+              <span class="font-semibold">1. Give at least 5 key categories of a GIS:</span>
+              <input name="e_gis" placeholder="e.g., Country, Culture, Currency, Channels, Choices" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm" />
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold">2. Give 5 importance of E-commerce for businesses and consumers:</span>
+              <textarea name="e_imp" rows="2" placeholder="e.g., Eliminates geographical restrictions, Remain open 24/7, Reduced costs, ..." class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+            </label>
+            <label class="block text-sm">
+              <span class="font-semibold">3. Give the 6 main models of E-commerce:</span>
+              <input name="e_mod" placeholder="e.g., B2C, B2B, C2C, C2B, B2A, C2A" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow cursor-pointer">Submit &amp; Send Quiz Score</button>
+            <span id="result-m22" class="text-sm font-semibold"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- M24 ERP Activity -->
+      <div id="p3-m24" class="p3-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Period 3 &bull; Post Activity</span>
+          <h2 class="text-xl font-bold text-slate-900">Module #24: ERP Software &amp; Vendor Matching</h2>
+          <p class="text-sm text-slate-600">Match each ERP vendor with its corresponding software product (6 points total).</p>
+        </div>
+        <form id="form-m24" onsubmit="event.preventDefault(); gradeM24();" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3" id="m24-fields"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow cursor-pointer">Submit &amp; Send Score</button>
+            <span id="result-m24" class="text-sm font-semibold"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: SCORES & LEGENDS -->
+    <section id="view-scores" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Scores &amp; Legends Dashboard</h2>
+          <p class="text-sm text-slate-600">Scores save locally and sync automatically to your teacher's Google Sheet.</p>
+        </div>
+        <button onclick="openResetModal()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Reset All Progress</button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="px-4 py-3 text-left">Assessment</th>
+              <th class="px-4 py-3 text-center">Score</th>
+              <th class="px-4 py-3 text-center">Percentage</th>
+              <th class="px-4 py-3 text-center">Legend</th>
+              <th class="px-4 py-3 text-center">Sheet Sync</th>
+            </tr>
+          </thead>
+          <tbody id="scores-tbody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="font-bold text-slate-900 mb-3">PHINMA Grading Legends</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div class="p-3 rounded-xl badge-O text-center"><strong>O (Outstanding)</strong><br/>90% &ndash; 100%</div>
+          <div class="p-3 rounded-xl badge-VS text-center"><strong>VS (Very Satisfactory)</strong><br/>80% &ndash; 89%</div>
+          <div class="p-3 rounded-xl badge-S text-center"><strong>S (Satisfactory)</strong><br/>75% &ndash; 79%</div>
+          <div class="p-3 rounded-xl badge-FS text-center"><strong>FS (Fairly Satisfactory)</strong><br/>70% &ndash; 74%</div>
+          <div class="p-3 rounded-xl badge-NI text-center"><strong>NI (Needs Improvement)</strong><br/>Below 70%</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-emerald-950 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-opacity duration-300 opacity-0 hidden pointer-events-none"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 hidden pointer-events-none">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl pointer-events-auto">
+      <h3 class="text-lg font-bold text-slate-900">Reset All Local Progress?</h3>
+      <p class="text-sm text-slate-600 mt-1">This clears the scores saved on this device. Already-submitted rows in your teacher's Google Sheet will remain untouched.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 hover:bg-slate-100 cursor-pointer">Cancel</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-8 no-print">
+    PHINMA Education &bull; ACC 156: Managing Information and Technology &bull; EduTrack Portal
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/a/macros/phinmaed.com/s/AKfycbw9t7dO3rCey-c18m7pwvIRdJqfMBN4dDDSkhSx5unM2mXHvUNoFLwBiO4a3mD1m4sj8A/exec";
+
+    const ASSESSMENT_LIST = [
+      { id: "m14", label: "Module #14: Data Mart Activity", total: 7 },
+      { id: "m17", label: "Module #17: Second Periodical Exam", total: 64 },
+      { id: "m19", label: "Module #19: Strategy Activity", total: 10 },
+      { id: "m22", label: "Module #22: Quiz 1", total: 36 },
+      { id: "m24", label: "Module #24: ERP Vendor Activity", total: 6 }
+    ];
+
+    let memoryStore = {};
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return memoryStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { memoryStore[key] = val; }
+    }
+    function safeRemove(key) {
+      try { localStorage.removeItem(key); } catch (e) { delete memoryStore[key]; }
+    }
+
+    function getScores() {
+      try { return JSON.parse(safeGet("acc156_scores") || "{}"); } catch (e) { return {}; }
+    }
+
+    function computeLegend(pct) {
+      if (pct >= 90) return { code: "O", label: "Outstanding", cls: "badge-O" };
+      if (pct >= 80) return { code: "VS", label: "Very Satisfactory", cls: "badge-VS" };
+      if (pct >= 75) return { code: "S", label: "Satisfactory", cls: "badge-S" };
+      if (pct >= 70) return { code: "FS", label: "Fairly Satisfactory", cls: "badge-FS" };
+      return { code: "NI", label: "Needs Improvement", cls: "badge-NI" };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden", "opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+        setTimeout(() => el.classList.add("hidden"), 300);
+      }, 3200);
+    }
+
+    // Student Profile
+    function loadStudentProfile() {
+      const name = safeGet("acc156_student_name") || "";
+      const sec = safeGet("acc156_student_section") || "";
+      document.getElementById("input-student-name").value = name;
+      document.getElementById("input-student-section").value = sec;
+      const status = document.getElementById("profile-status");
+      if (name) {
+        status.textContent = `Active: ${name}${sec ? " (" + sec + ")" : ""}`;
+        status.className = "text-xs font-semibold text-emerald-700";
+      }
+    }
+
+    function saveStudentProfile() {
+      const name = document.getElementById("input-student-name").value.trim();
+      const sec = document.getElementById("input-student-section").value.trim();
+      if (!name) {
+        showToast("Please enter your full name first.");
+        return;
+      }
+      safeSet("acc156_student_name", name);
+      safeSet("acc156_student_section", sec || "N/A");
+      loadStudentProfile();
+      showToast("Student profile saved!");
+    }
+
+    function getStudentInfo() {
+      let name = safeGet("acc156_student_name") || "";
+      let section = safeGet("acc156_student_section") || "";
+      if (!name) {
+        name = (prompt("Enter your Full Name (Last, First):") || "Anonymous").trim();
+        section = (prompt("Enter your Section (e.g., BSA2-01):") || "N/A").trim();
+        safeSet("acc156_student_name", name);
+        safeSet("acc156_student_section", section);
+        loadStudentProfile();
+      }
+      return { studentName: name, section: section || "N/A" };
+    }
+
+    function submitScoreToSheet(id, assessment, score, total) {
+      const pct = total > 0 ? Math.round((score / total) * 1000) / 10 : 0;
+      const legendObj = computeLegend(pct);
+      const { studentName, section } = getStudentInfo();
+
+      const scores = getScores();
+      scores[id] = { score, total, pct, legend: legendObj.code, synced: "Sending..." };
+      safeSet("acc156_scores", JSON.stringify(scores));
+      renderScoresTable();
+
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+          studentName,
+          section,
+          assessment,
+          score,
+          total,
+          legend: legendObj.code
+        })
+      })
+      .then(() => {
+        const s = getScores();
+        if (s[id]) { s[id].synced = "Sent"; safeSet("acc156_scores", JSON.stringify(s)); }
+        renderScoresTable();
+        showToast(`${assessment}: ${score}/${total} (${legendObj.code}) sent to sheet!`);
+      })
+      .catch(() => {
+        const s = getScores();
+        if (s[id]) { s[id].synced = "Offline"; safeSet("acc156_scores", JSON.stringify(s)); }
+        renderScoresTable();
+        showToast(`Saved locally (${score}/${total}). Check internet to sync.`);
+      });
+
+      return { pct, legendObj };
+    }
+
+    // Navigation
+    function switchView(view) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      const target = document.getElementById("view-" + view);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.remove("tab-active");
+        b.classList.add("bg-emerald-900/70", "text-emerald-100");
+      });
+      const activeBtn = document.querySelector(`.nav-btn[data-view="${view}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add("tab-active");
+        activeBtn.classList.remove("bg-emerald-900/70", "text-emerald-100");
+      }
+      if (view === "scores") renderScoresTable();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSubTab(period, tab) {
+      document.querySelectorAll(`.${period}-panel`).forEach(p => p.classList.add("hidden"));
+      const panel = document.getElementById(`${period}-${tab}`);
+      if (panel) panel.classList.remove("hidden");
+      document.querySelectorAll(`.${period}-tab`).forEach(b => {
+        b.classList.remove("subtab-active");
+        b.classList.add("bg-white", "text-slate-700");
+      });
+      const btn = document.querySelector(`.${period}-tab[data-${period}tab="${tab}"]`);
+      if (btn) {
+        btn.classList.add("subtab-active");
+        btn.classList.remove("bg-white", "text-slate-700");
+      }
+    }
+
+    // Notes Search & Filters
+    let activeNotesPeriod = "all";
+    function setNotesPeriod(p) {
+      activeNotesPeriod = p;
+      document.querySelectorAll(".nfilter-btn").forEach(b => {
+        b.classList.remove("tab-active");
+        b.classList.add("bg-white", "border", "border-slate-300", "text-slate-700");
+      });
+      const btn = document.querySelector(`.nfilter-btn[data-nfilter="${p}"]`);
+      if (btn) {
+        btn.classList.add("tab-active");
+        btn.classList.remove("bg-white", "border", "border-slate-300", "text-slate-700");
+      }
+      filterNotes();
+    }
+
+    function filterNotes() {
+      const q = (document.getElementById("notes-search").value || "").toLowerCase().trim();
+      document.querySelectorAll(".note-card").forEach(card => {
+        const matchPeriod = activeNotesPeriod === "all" || card.dataset.period === activeNotesPeriod;
+        const matchQuery = !q || card.innerText.toLowerCase().includes(q);
+        card.classList.toggle("hidden", !(matchPeriod && matchQuery));
+      });
+    }
+
+    function toggleCard(btn) {
+      const body = btn.nextElementSibling;
+      const ind = btn.querySelector(".toggle-ind");
+      const isHidden = body.classList.toggle("hidden");
+      ind.textContent = isHidden ? "+" : "\u2212";
+    }
+
+    function toggleAllNotes(expand) {
+      document.querySelectorAll(".note-card-body").forEach(body => {
+        body.classList.toggle("hidden", !expand);
+      });
+      document.querySelectorAll(".toggle-ind").forEach(ind => {
+        ind.textContent = expand ? "\u2212" : "+";
+      });
+    }
+
+    // Build Dynamic Quiz Fields
+    const M17_P2_ITEMS = [
+      ["TIME FRAMES", "POLICIES AND PROCESS"],
+      ["ADMINISTRATORS", "PEOPLE"],
+      ["CREATORS", "PEOPLE"],
+      ["PAPER SHREDDER", "TECHNOLOGY"],
+      ["ACCOUNT NUMBER", "DATA AND INFORMATION"],
+      ["USER NAME", "DATA AND INFORMATION"],
+      ["BIOMETRICS", "TECHNOLOGY"],
+      ["RAM", "TECHNOLOGY"],
+      ["EVALUATION", "POLICIES AND PROCESS"],
+      ["POS", "POLICIES AND PROCESS"]
+    ];
+
+    const M19_ITEMS = [
+      ["1. State space analyzing systems", "SF"],
+      ["2. Technologies for organizational structure dev & re-engineering", "SI"],
+      ["3. Strategy implementation monitoring tool", "SI"],
+      ["4. Strategy visualization tools", "SF"],
+      ["5. Strategic control systems", "SEC"],
+      ["6. Strategic forecasting technologies", "SF"],
+      ["7. Business performance measurement systems", "SEC"],
+      ["8. Resources allocation supporting technologies", "SI"],
+      ["9. Change management systems", "SI"],
+      ["10. State space analyzing systems (review)", "SF"]
+    ];
+
+    const M22_TF = [
+      ["1. Under the terms of copyright, the author of a work controls what can be done with the work.", "TRUE"],
+      ["2. Privacy means the ability to control information about oneself.", "TRUE"],
+      ["3. Strategic management is a one-time process.", "FALSE"],
+      ["4. Strategy is a short-term plan of action.", "FALSE"],
+      ["5. Developing the strategy is not enough to achieve results.", "TRUE"],
+      ["6. E-commerce refers to buying and selling products in a physical store.", "FALSE"],
+      ["7. Amazon originally launched as an e-commerce platform for books.", "TRUE"],
+      ["8. A culture is the category that forms the environment for an organization (Answer key: False - Country).", "FALSE"],
+      ["9. Culture is not an important aspect of society and the market.", "FALSE"],
+      ["10. Intellectual property derives from the work of the mind or intellect.", "TRUE"]
+    ];
+
+    const M22_ID = [
+      ["1. Category in GIS forming environment for an org", "country"],
+      ["2. Exchanging digital funds & data for business", "e-commerce"],
+      ["3. Protection for songs, programs, books, creative works", "copyright"],
+      ["4. Environment affecting only enterprises from one industry", "micro-environment"],
+      ["5. Long-term plan of action for enterprise goals", "strategy"],
+      ["6. Document outlining acceptable behaviors for a group", "code of ethics"],
+      ["7. Set of moral principles governing conduct", "ethics"],
+      ["8. Info uniquely establishing a person's identity", "pii"],
+      ["9. Packet switching network foundation of the internet", "arpanet"],
+      ["10. Hypertext project by Tim Berners-Lee & Robert Cailliau", "world wide web"]
+    ];
+
+    const M24_ITEMS = [
+      ["SAP", "SAP R/3"],
+      ["Oracle", "Oracle Manufacturing"],
+      ["PeopleSoft", "PeopleSoft"],
+      ["Ross Systems", "iRenaissance"],
+      ["QAD", "MFG/Pro"],
+      ["Bann", "Triton"]
+    ];
+
+    function initForms() {
+      const m17p2 = document.getElementById("m17-part2-fields");
+      m17p2.innerHTML = M17_P2_ITEMS.map(([term], i) => `
+        <label class="block text-xs">
+          <span class="font-semibold text-slate-700">${i + 1}. ${term}</span>
+          <select name="p2_${i}" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-xs">
+            <option value="">-- Select Component --</option>
+            <option value="PEOPLE">PEOPLE</option>
+            <option value="TECHNOLOGY">TECHNOLOGY</option>
+            <option value="POLICIES AND PROCESS">POLICIES AND PROCESS</option>
+            <option value="DATA AND INFORMATION">DATA AND INFORMATION</option>
+          </select>
+        </label>
+      `).join("");
+
+      const m19 = document.getElementById("m19-fields");
+      m19.innerHTML = M19_ITEMS.map(([q], i) => `
+        <label class="block text-xs">
+          <span class="font-semibold text-slate-800">${q}</span>
+          <select name="q_${i}" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-xs">
+            <option value="">-- Select --</option>
+            <option value="SF">SF - Strategy Formulation</option>
+            <option value="SI">SI - Strategy Implementation</option>
+            <option value="SEC">SEC - Strategy Evaluation &amp; Control</option>
+          </select>
+        </label>
+      `).join("");
+
+      const m22tf = document.getElementById("m22-tf-fields");
+      m22tf.innerHTML = M22_TF.map(([q], i) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+          <span>${q}</span>
+          <select name="tf_${i}" class="border border-slate-300 rounded-lg px-2 py-1 text-xs shrink-0">
+            <option value="">--</option>
+            <option value="TRUE">TRUE</option>
+            <option value="FALSE">FALSE</option>
+          </select>
+        </div>
+      `).join("");
+
+      const m22id = document.getElementById("m22-id-fields");
+      m22id.innerHTML = M22_ID.map(([q], i) => `
+        <label class="block text-xs">
+          <span class="font-semibold text-slate-800">${q}</span>
+          <input name="id_${i}" placeholder="Type answer..." class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-xs" />
+        </label>
+      `).join("");
+
+      const m24 = document.getElementById("m24-fields");
+      const opts = M24_ITEMS.map(x => x[1]).sort();
+      m24.innerHTML = M24_ITEMS.map(([vendor], i) => `
+        <label class="block text-sm">
+          <span class="font-semibold text-slate-800">${i + 1}. ${vendor}</span>
+          <select name="v_${i}" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-sm">
+            <option value="">-- Select ERP Software --</option>
+            ${opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+        </label>
+      `).join("");
+    }
+
+    // Grading Helpers
+    function countMatches(text, keywords) {
+      const lower = (text || "").toLowerCase();
+      let hits = 0;
+      keywords.forEach(kwList => {
+        if (kwList.some(k => lower.includes(k))) hits++;
+      });
+      return hits;
+    }
+
+    function gradeM14() {
+      const f = document.getElementById("form-m14");
+      const ans = { q1: "uml", q2: "rdbms", q3: "etl", q4: "gui", q5: "guicli", q6: "cost", q7: "hybrid" };
+      let score = 0;
+      Object.keys(ans).forEach(k => { if (f[k].value === ans[k]) score++; });
+      const { pct, legendObj } = submitScoreToSheet("m14", "Module #14: Data Mart Activity", score, 7);
+      document.getElementById("result-m14").innerHTML = `Score: ${score}/7 (${pct}%) <span class="px-2 py-0.5 rounded-full text-xs ${legendObj.cls}">${legendObj.code}</span>`;
+    }
+
+    function gradeM17() {
+      const f = document.getElementById("form-m17");
+      let score = 0;
+      score += countMatches(f.p1_bi.value, [["reporting"], ["analysis"], ["data mining"], ["data quality", "interpretation"], ["predictive"]]);
+      score += countMatches(f.p1_tools.value, [["olap"], ["ad hoc"], ["reporting"], ["advanced", "adavanced"], ["operational bi"], ["open-source", "open source"], ["self service", "self-service"]]);
+      score += countMatches(f.p1_im.value, [["people"], ["polic"], ["technology"], ["data and information", "data & information", "data"]]);
+      score += countMatches(f.p1_db.value, [
+        ["single user", "single-user"], ["desktop"], ["multi user", "multi-user"], ["workgroup"],
+        ["enterprise"], ["centralized"], ["distributed"], ["cloud"], ["general purpose"],
+        ["discipline specific", "disipline specific"], ["operational db", "operational"],
+        ["analytical db", "analytical"], ["data warehouse"]
+      ]);
+
+      M17_P2_ITEMS.forEach(([, correct], i) => {
+        if (f[`p2_${i}`].value === correct) score += 2;
+      });
+
+      const stepKws = [["design"], ["construct"], ["populat"], ["access"], ["manag"]];
+      for (let i = 1; i <= 5; i++) {
+        const val = (f[`s${i}`].value || "").toLowerCase();
+        if (stepKws[i - 1].some(k => val.includes(k))) score += 3;
+      }
+
+      const { pct, legendObj } = submitScoreToSheet("m17", "Module #17: Second Periodical Exam", score, 64);
+      document.getElementById("result-m17").innerHTML = `Score: ${score}/64 (${pct}%) <span class="px-2 py-0.5 rounded-full text-xs ${legendObj.cls}">${legendObj.code}</span>`;
+    }
+
+    function gradeM19() {
+      const f = document.getElementById("form-m19");
+      let score = 0;
+      M19_ITEMS.forEach(([, ans], i) => { if (f[`q_${i}`].value === ans) score++; });
+      const { pct, legendObj } = submitScoreToSheet("m19", "Module #19: Strategy Activity", score, 10);
+      document.getElementById("result-m19").innerHTML = `Score: ${score}/10 (${pct}%) <span class="px-2 py-0.5 rounded-full text-xs ${legendObj.cls}">${legendObj.code}</span>`;
+    }
+
+    function gradeM22() {
+      const f = document.getElementById("form-m22");
+      let score = 0;
+      M22_TF.forEach(([, ans], i) => { if (f[`tf_${i}`].value === ans) score++; });
+      const idKws = [
+        ["country"], ["e-commerce", "ecommerce", "electronic commerce"], ["copyright"],
+        ["micro"], ["strategy"], ["code of ethics"], ["ethics"],
+        ["pii", "personally identifiable"], ["arpanet"], ["world wide web", "www"]
+      ];
+      idKws.forEach((kws, i) => {
+        const v = (f[`id_${i}`].value || "").toLowerCase();
+        if (kws.some(k => v.includes(k))) score++;
+      });
+
+      score += Math.min(5, countMatches(f.e_gis.value, [
+        ["country"], ["choices"], ["concentration"], ["culture"], ["consumption"],
+        ["capacity"], ["currency"], ["channels"], ["commitment"], ["communication"],
+        ["contracts"], ["caveat"]
+      ]));
+      score += Math.min(5, countMatches(f.e_imp.value, [
+        ["geographical", "restriction"], ["24/7", "open"], ["cost", "reduced"],
+        ["customer experience", "experience"], ["marketing", "customized", "targeted"]
+      ]));
+      score += Math.min(6, countMatches(f.e_mod.value, [
+        ["b2c"], ["b2b"], ["c2c"], ["c2b"], ["b2a"], ["c2a"]
+      ]));
+
+      const { pct, legendObj } = submitScoreToSheet("m22", "Module #22: Quiz 1", score, 36);
+      document.getElementById("result-m22").innerHTML = `Score: ${score}/36 (${pct}%) <span class="px-2 py-0.5 rounded-full text-xs ${legendObj.cls}">${legendObj.code}</span>`;
+    }
+
+    function gradeM24() {
+      const f = document.getElementById("form-m24");
+      let score = 0;
+      M24_ITEMS.forEach(([, ans], i) => { if (f[`v_${i}`].value === ans) score++; });
+      const { pct, legendObj } = submitScoreToSheet("m24", "Module #24: ERP Vendor Activity", score, 6);
+      document.getElementById("result-m24").innerHTML = `Score: ${score}/6 (${pct}%) <span class="px-2 py-0.5 rounded-full text-xs ${legendObj.cls}">${legendObj.code}</span>`;
+    }
+
+    // Scores Table
+    function renderScoresTable() {
+      const scores = getScores();
+      const tbody = document.getElementById("scores-tbody");
+      tbody.innerHTML = ASSESSMENT_LIST.map(a => {
+        const rec = scores[a.id];
+        if (!rec) {
+          return `
+            <tr>
+              <td class="px-4 py-3 font-medium text-slate-800">${a.label}</td>
+              <td class="px-4 py-3 text-center text-slate-400">&mdash; / ${a.total}</td>
+              <td class="px-4 py-3 text-center text-slate-400">&mdash;</td>
+              <td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-NT">Not Taken</span></td>
+              <td class="px-4 py-3 text-center text-xs text-slate-400">Pending</td>
+            </tr>`;
+        }
+        const leg = computeLegend(rec.pct);
+        return `
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900">${a.label}</td>
+            <td class="px-4 py-3 text-center font-bold">${rec.score} / ${rec.total}</td>
+            <td class="px-4 py-3 text-center">${rec.pct}%</td>
+            <td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${leg.cls}">${leg.code} &bull; ${leg.label}</span></td>
+            <td class="px-4 py-3 text-center text-xs font-semibold ${rec.synced === "Sent" ? "text-emerald-700" : "text-amber-600"}">${rec.synced || "Sent"}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    // Reset Modal
+    function openResetModal() {
+      const m = document.getElementById("reset-modal");
+      m.classList.remove("hidden", "pointer-events-none");
+    }
+    function closeResetModal() {
+      const m = document.getElementById("reset-modal");
+      m.classList.add("hidden", "pointer-events-none");
+    }
+    function confirmReset() {
+      safeRemove("acc156_scores");
+      renderScoresTable();
+      closeResetModal();
+      showToast("Local progress reset.");
+    }
+
+    // Init
+    loadStudentProfile();
+    initForms();
+    renderScoresTable();
+  </script>
+</body>
+</html>
